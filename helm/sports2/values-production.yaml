@@ -1,0 +1,61 @@
+# Production environment overrides
+
+backend:
+  replicaCount: 2
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "250m"
+    limits:
+      memory: "1Gi"
+      cpu: "1000m"
+  env:
+    NODE_ENV: production
+    LOG_LEVEL: info
+  infisical:
+    env: production
+
+frontend:
+  replicaCount: 2
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "50m"
+    limits:
+      memory: "256Mi"
+      cpu: "200m"
+
+landing:
+  replicaCount: 2
+
+ingress:
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.middlewares: default-rate-limit@kubernetescrd
+  hosts:
+    - host: theprogram1814.com
+      paths:
+        - path: /
+          service: landing
+        - path: /app
+          service: frontend
+        - path: /api
+          service: backend
+    - host: www.theprogram1814.com
+      paths:
+        - path: /
+          service: landing
+  tls:
+    - secretName: sports2-prod-tls
+      hosts:
+        - theprogram1814.com
+        - www.theprogram1814.com
+
+postgresql:
+  primary:
+    persistence:
+      size: 50Gi
+    resources:
+      requests:
+        memory: "512Mi"
+        cpu: "250m"

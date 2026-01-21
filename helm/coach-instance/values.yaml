@@ -1,0 +1,65 @@
+# Coach instance configuration
+coachId: ""
+coachName: ""
+teamName: ""
+
+# Image registry
+global:
+  imageRegistry: ghcr.io
+
+# Backend
+backend:
+  image:
+    repository: yourorg/sports2-backend
+    tag: latest
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+  env:
+    NODE_ENV: production
+    PORT: "5000"
+
+# Frontend
+frontend:
+  image:
+    repository: yourorg/sports2-frontend
+    tag: latest
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: "25m"
+    limits:
+      memory: "128Mi"
+      cpu: "100m"
+
+# PostgreSQL for this tenant
+postgres:
+  image: postgres:15-alpine
+  storage: 10Gi
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+# Ingress
+ingress:
+  enabled: true
+  className: traefik
+  host: ""  # e.g., coach-smith.theprogram1814.com
+  tls: true
+
+# Resource quotas for namespace
+resourceQuota:
+  requests:
+    cpu: "2"
+    memory: "4Gi"
+  limits:
+    cpu: "4"
+    memory: "8Gi"
